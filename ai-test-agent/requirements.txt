@@ -1,0 +1,9 @@
+groq
+python-dotenv
+requests
+pytest
+pytest-playwright
+pytest-html
+pytest-json-report
+pandas
+openpyxl

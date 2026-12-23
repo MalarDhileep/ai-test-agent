@@ -1,0 +1,7 @@
+.chat-fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1030; }
+#chat-log { min-height: 200px; background: #f8f9fa; }
+.msg { padding: .45rem .7rem; border-radius: .6rem; margin: .3rem 0; max-width: 90%; white-space: pre-wrap; }
+.msg.user { background: #0d6efd; color: #fff; margin-left: auto; }
+.msg.bot { background: #fff; border: 1px solid #dee2e6; }
+#mic-btn.listening { background: #dc3545; color: #fff; }
+.project-card img { object-fit: cover; height: auto; background: #212529; }

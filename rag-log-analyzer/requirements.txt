@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+langchain-core
+langchain-groq
+langchain-chroma
+langchain-huggingface
+langchain-text-splitters
+sentence-transformers
+chromadb
+python-dotenv
+pytest
+httpx
+deepeval>=4

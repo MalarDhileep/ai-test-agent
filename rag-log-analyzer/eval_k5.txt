@@ -1,0 +1,36 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1257.35it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+PASS What caused the checkout errors around 11:20?
+PASS Which database had connection timeouts?
+PASS Which services were hit by the DB timeout storm?
+PASS What was the DB connection timeout value?
+FAIL How many active connections did the pool show during the timeouts?
+      got: The pool was showing **50 active connections** during each timeout event. [app.log:501-520]
+PASS When did the DB timeout storm happen?
+PASS Why did payments fail at 14:05?
+PASS Which payment gateway returned errors?
+PASS What HTTP status did the payment gateway return?
+PASS How many retries did the payment service make before failing?
+PASS When did the payment gateway 502 spike happen?
+PASS What should we do when the payment gateway returns 502 for more than 5 minutes?
+PASS Why did the cart service crash?
+PASS What error did the cart service throw at 16:31?
+PASS What was the highest JVM heap usage for cart?
+PASS Which pod was restarted by Kubernetes?
+PASS Which class was in the stack trace of the OutOfMemoryError?
+PASS What does the runbook say causes the memory leak?
+PASS How should the session cache be fixed according to the runbook?
+PASS What should be taken before restarting a leaking pod?
+PASS What is the stopgap fix for DB connection timeouts?
+PASS What is a Severity 1 incident?
+PASS Who is contacted first in an escalation?
+PASS What is the memory limit of the cart pod?
+PASS Which service talks to the payment gateway?
+PASS What was the CEO's name mentioned in the logs?
+SKIP (no answer) What was the revenue for December?
+PASS Which AWS region is the shop deployed in?
+PASS What version of Python does the catalog service use?
+rate limited, waiting 20 s
+PASS Was there a DNS outage at 10:00?
+
+k=5: 28/30 correct, 25/30 answers cite a source

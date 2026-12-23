@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="py-4">
+  <h1 class="display-5 fw-bold">Malar</h1>
+  <p class="lead text-primary">QA Automation Engineer | SDET | AI &amp; LLM Testing</p>
+  <p class="col-lg-8">I automate web and API testing with Playwright and Python, and I test AI systems:
+    LLM output, RAG answers and AI agents. Every project below has its own tests, reports and CI.</p>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-dark" href="https://github.com/MalarDhileep">GitHub</a>
+    <a class="btn btn-outline-primary" href="/contact">LinkedIn &amp; contact</a>
+    <a class="btn btn-primary" href="/resume">Download resume (PDF)</a>
+  </div>
+</section>
+<section class="pt-4">
+  <h2 class="h4 mb-3">Featured projects</h2>
+  <div class="row g-3">
+    {% for p in projects %}
+    <div class="col-md-4"><div class="card h-100"><div class="card-body">
+      <h3 class="h6 card-title">{{ p.name }}</h3>
+      <p class="card-text small">{{ p.results[0] }}</p>
+      <a href="/projects#{{ p.repo }}" class="stretched-link">Details</a>
+    </div></div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

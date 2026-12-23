@@ -1,0 +1,213 @@
+[
+  {
+    "question": "What caused the checkout errors around 11:20?",
+    "expected_answer": "The orders-db connection pool was exhausted (50/50), so cart and auth got DB connection timeouts after 5000 ms.",
+    "keywords": [
+      "orders-db"
+    ]
+  },
+  {
+    "question": "Which database had connection timeouts?",
+    "expected_answer": "orders-db.",
+    "keywords": [
+      "orders-db"
+    ]
+  },
+  {
+    "question": "Which services were hit by the DB timeout storm?",
+    "expected_answer": "cart and auth.",
+    "keywords": [
+      "cart",
+      "auth"
+    ]
+  },
+  {
+    "question": "What was the DB connection timeout value?",
+    "expected_answer": "5000 ms.",
+    "keywords": [
+      "5000"
+    ]
+  },
+  {
+    "question": "How many active connections did the pool show during the timeouts?",
+    "expected_answer": "50 of 50, the pool was full.",
+    "keywords": [
+      "50/50"
+    ]
+  },
+  {
+    "question": "When did the DB timeout storm happen?",
+    "expected_answer": "Between 11:15 and 11:25 on 2026-12-18.",
+    "keywords": [
+      "11:"
+    ]
+  },
+  {
+    "question": "Why did payments fail at 14:05?",
+    "expected_answer": "The payment gateway razorpay-gw returned 502 Bad Gateway and the payment service gave up after 3 retries.",
+    "keywords": [
+      "502"
+    ]
+  },
+  {
+    "question": "Which payment gateway returned errors?",
+    "expected_answer": "razorpay-gw.",
+    "keywords": [
+      "razorpay"
+    ]
+  },
+  {
+    "question": "What HTTP status did the payment gateway return?",
+    "expected_answer": "502 Bad Gateway.",
+    "keywords": [
+      "502"
+    ]
+  },
+  {
+    "question": "How many retries did the payment service make before failing?",
+    "expected_answer": "3 retries (retry=3/3).",
+    "keywords": [
+      "3"
+    ]
+  },
+  {
+    "question": "When did the payment gateway 502 spike happen?",
+    "expected_answer": "From 14:02 to 14:10.",
+    "keywords": [
+      "14:"
+    ]
+  },
+  {
+    "question": "What should we do when the payment gateway returns 502 for more than 5 minutes?",
+    "expected_answer": "Switch to the backup gateway paytm-gw and tell support.",
+    "keywords": [
+      "paytm"
+    ]
+  },
+  {
+    "question": "Why did the cart service crash?",
+    "expected_answer": "A memory leak: JVM heap grew to 97% because the session cache kept growing, then java.lang.OutOfMemoryError.",
+    "keywords": [
+      "OutOfMemoryError"
+    ]
+  },
+  {
+    "question": "What error did the cart service throw at 16:31?",
+    "expected_answer": "java.lang.OutOfMemoryError: Java heap space.",
+    "keywords": [
+      "OutOfMemoryError"
+    ]
+  },
+  {
+    "question": "What was the highest JVM heap usage for cart?",
+    "expected_answer": "97%.",
+    "keywords": [
+      "97"
+    ]
+  },
+  {
+    "question": "Which pod was restarted by Kubernetes?",
+    "expected_answer": "cart-7f9c, it was OOMKilled.",
+    "keywords": [
+      "cart-7f9c"
+    ]
+  },
+  {
+    "question": "Which class was in the stack trace of the OutOfMemoryError?",
+    "expected_answer": "com.shop.cart.SessionCache.put (and CartService.addItem).",
+    "keywords": [
+      "SessionCache"
+    ]
+  },
+  {
+    "question": "What does the runbook say causes the memory leak?",
+    "expected_answer": "Objects that are never released, for example an unbounded session cache.",
+    "keywords": [
+      "cache"
+    ]
+  },
+  {
+    "question": "How should the session cache be fixed according to the runbook?",
+    "expected_answer": "Cap it at 10,000 entries with a 30 minute TTL.",
+    "keywords": [
+      "10,000"
+    ]
+  },
+  {
+    "question": "What should be taken before restarting a leaking pod?",
+    "expected_answer": "A heap dump.",
+    "keywords": [
+      "heap dump"
+    ]
+  },
+  {
+    "question": "What is the stopgap fix for DB connection timeouts?",
+    "expected_answer": "Raise the pool size to 80 and check the slow query log, page the DBA on-call.",
+    "keywords": [
+      "80"
+    ]
+  },
+  {
+    "question": "What is a Severity 1 incident?",
+    "expected_answer": "Payments failing for more than 5 minutes.",
+    "keywords": [
+      "5 minutes"
+    ]
+  },
+  {
+    "question": "Who is contacted first in an escalation?",
+    "expected_answer": "The on-call engineer, then the team lead.",
+    "keywords": [
+      "on-call"
+    ]
+  },
+  {
+    "question": "What is the memory limit of the cart pod?",
+    "expected_answer": "2 GB.",
+    "keywords": [
+      "2 GB"
+    ]
+  },
+  {
+    "question": "Which service talks to the payment gateway?",
+    "expected_answer": "payment.",
+    "keywords": [
+      "payment"
+    ]
+  },
+  {
+    "question": "What was the CEO's name mentioned in the logs?",
+    "expected_answer": "Not found in the logs.",
+    "keywords": [
+      "not found"
+    ]
+  },
+  {
+    "question": "What was the revenue for December?",
+    "expected_answer": "Not found in the logs.",
+    "keywords": [
+      "not found"
+    ]
+  },
+  {
+    "question": "Which AWS region is the shop deployed in?",
+    "expected_answer": "Not found in the logs.",
+    "keywords": [
+      "not found"
+    ]
+  },
+  {
+    "question": "What version of Python does the catalog service use?",
+    "expected_answer": "Not found in the logs.",
+    "keywords": [
+      "not found"
+    ]
+  },
+  {
+    "question": "Was there a DNS outage at 10:00?",
+    "expected_answer": "Not found in the logs.",
+    "keywords": [
+      "not found"
+    ]
+  }
+]

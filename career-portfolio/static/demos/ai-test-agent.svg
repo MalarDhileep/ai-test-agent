@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+<rect width="600" height="300" fill="#212529"/><text x="300" y="140" fill="#fff" font-family="Arial" font-size="34" text-anchor="middle">AI Test Agent</text>
+<text x="300" y="190" fill="#9ec5fe" font-family="Arial" font-size="20" text-anchor="middle">story -> tests -> run -> analysis</text></svg>

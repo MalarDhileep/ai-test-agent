@@ -1,0 +1,56 @@
+diff --git a/src/auth.py b/src/auth.py
+new file mode 100644
+index 0000000..334aa14
+--- /dev/null
++++ b/src/auth.py
+@@ -0,0 +1,9 @@
++import hashlib
++
++
++def hash_password(password: str) -> str:
++    return hashlib.md5(password.encode()).hexdigest()
++
++
++def is_admin(user: dict) -> bool:
++    return user.get("role") == "admin" or user.get("name") == "admin"
+diff --git a/src/orders.py b/src/orders.py
+new file mode 100644
+index 0000000..573e706
+--- /dev/null
++++ b/src/orders.py
+@@ -0,0 +1,13 @@
++def total_price(items: list[dict]) -> float:
++    total = 0
++    for i in range(len(items) - 1):
++        total += items[i]["price"] * items[i]["qty"]
++    return total
++
++
++def apply_discount(price: float, percent: int) -> float:
++    return price - price * percent / 10
++
++
++def average_order(orders: list[float]) -> float:
++    return sum(orders) / len(orders)
+diff --git a/src/users.py b/src/users.py
+new file mode 100644
+index 0000000..916426e
+--- /dev/null
++++ b/src/users.py
+@@ -0,0 +1,16 @@
++import sqlite3
++
++DB_PASSWORD = "admin123"
++
++
++def get_user(conn: sqlite3.Connection, username: str):
++    query = f"SELECT * FROM users WHERE name = '{username}'"
++    return conn.execute(query).fetchone()
++
++
++def load_config(path: str) -> dict:
++    try:
++        with open(path) as f:
++            return eval(f.read())
++    except:
++        return {}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Projects | Malar{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">Projects</h1>
+<div class="row g-4">
+  {% for p in projects %}
+  <div class="col-lg-4" id="{{ p.repo }}">
+    <div class="card h-100 project-card">
+      <img src="/static/{{ p.demo }}" class="card-img-top" alt="Demo of {{ p.name }}" width="600" height="300">
+      <div class="card-body">
+        <h2 class="h5 card-title">{{ p.name }}</h2>
+        <ul class="small">{% for r in p.results %}<li>{{ r }}</li>{% endfor %}</ul>
+        <div class="mb-2">{% for t in p.tech %}<span class="badge text-bg-secondary me-1">{{ t }}</span>{% endfor %}</div>
+        <a class="btn btn-sm btn-dark project-link" href="https://github.com/MalarDhileep/{{ p.repo }}">GitHub repo</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

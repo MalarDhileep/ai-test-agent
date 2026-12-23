@@ -1,0 +1,11 @@
+[
+  {"file": "src/users.py", "line": 3, "category": "security", "what": "hard-coded password DB_PASSWORD"},
+  {"file": "src/users.py", "line": 7, "category": "security", "what": "SQL query built with f-string (SQL injection)"},
+  {"file": "src/users.py", "line": 14, "category": "security", "what": "eval() on file content"},
+  {"file": "src/users.py", "line": 15, "category": "bug", "what": "bare except hides every error"},
+  {"file": "src/orders.py", "line": 3, "category": "bug", "what": "off-by-one: range(len(items) - 1) skips the last item"},
+  {"file": "src/orders.py", "line": 9, "category": "bug", "what": "discount divides by 10 instead of 100"},
+  {"file": "src/orders.py", "line": 13, "category": "bug", "what": "ZeroDivisionError when orders is empty"},
+  {"file": "src/auth.py", "line": 5, "category": "security", "what": "MD5 used for passwords (weak crypto)"},
+  {"file": "src/auth.py", "line": 9, "category": "security", "what": "anyone named admin becomes admin"}
+]
