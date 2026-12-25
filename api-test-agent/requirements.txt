@@ -1,0 +1,5 @@
+requests
+python-dotenv
+langchain>=1.0
+langchain-groq>=1.0
+pytest

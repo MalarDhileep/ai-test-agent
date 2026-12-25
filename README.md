@@ -1,6 +1,6 @@
 # AI Projects
 
-Four small, working projects that combine **LLMs (Groq)** with **software testing**. Each one
+Five small, working projects that combine **LLMs (Groq)** with **software testing**. Each one
 solves a real QA or engineering problem, and each has its own tests, so you can see how the AI
 part is checked and not just built.
 
@@ -10,6 +10,7 @@ part is checked and not just built.
 | 2 | [rag-log-analyzer](rag-log-analyzer/) | Answers questions about app logs and documents in plain English, with line citations, and tests the RAG itself | FastAPI, ChromaDB, DeepEval, Groq |
 | 3 | [multi-agent-reviewer](multi-agent-reviewer/) | A team of AI agents reviews a pull request for bugs, security issues and missing tests | LangGraph, Groq, pydantic |
 | 4 | [career-portfolio](career-portfolio/) | A portfolio site with a live AI chat agent that answers questions about the projects | FastAPI, Bootstrap, Groq |
+| 5 | [api-test-agent](api-test-agent/) | Takes a website address, finds its public APIs, tests them and saves an HTML report | Python, LangChain, Groq, requests, pytest |
 
 ## The projects
 
@@ -37,6 +38,12 @@ recall) with 100% precision** in one run.
 ### 4. Portfolio Site + Live AI Career Agent
 A FastAPI site with a chat bot that answers only from the profile, refuses unrelated requests,
 and is rate-limited. It has its own API tests, browser tests and prompt-safety tests.
+
+### 5. API Testing AI Agent
+Give it a website address. It finds the public GET APIs (from a Swagger / OpenAPI document or the
+links on the page), checks status codes, response times and JSON, and saves an HTML report. A
+LangChain agent then chooses extra tests and writes a short summary. Pass or fail is always
+decided by normal Python code, so the AI cannot invent a result.
 
 ## Run a project
 Every project has the same shape. The steps are in each project's own README. For example:
